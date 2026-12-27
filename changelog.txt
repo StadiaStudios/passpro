@@ -1,3 +1,7 @@
+V1.23.20
+----------
+Minor Bug Fixes, Updated Winter theme, Restored to normal version of passpro!
+
 V1.22.19
 ----------
 New Winter 2026 Theme, New Temporary App Icon.
