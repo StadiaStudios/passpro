@@ -1,4 +1,16 @@
-V1.29.26
+V1.33.28
+----------
+Background Bug Fixes, Removed Border from Navbar, Settings now shows last exported date,
+
+V1.32.27
+----------
+Minor Bug Fixes, Updated Winter theme, Restored to normal version of passpro!
+
+V1.31.26
+----------
+New Winter 2026 Theme, New Temporary App Icon.
+
+V1.30.26
 ----------
 Important Bug Fixes in settings, Fixes Setup page incorrect ref, Updated Loading screen times.
 
