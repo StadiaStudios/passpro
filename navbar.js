@@ -45,7 +45,7 @@
     transition: background 0.2s;
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
-    border: 1.5px solid rgba(60, 150, 252, 0.86);
+    border: 1.5px solid rgba(60, 150, 252, 0);
 }
 .ppnav__icon-link {
     display: flex;

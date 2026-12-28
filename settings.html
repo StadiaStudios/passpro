@@ -297,6 +297,7 @@
     <div class="section">
         <h3>Export Data</h3>
         <p>Download your vault as a JSON file for safekeeping or as a disguised PNG file.</p>
+        <p id="lastExportedDate" style="margin: -10px 0 15px 0;">Last exported: Never</p>
         <button onclick="exportData()" class="btn-primary">Export (.json)</button>
         <button id="exportDisguiseBtn" class="btn-primary" style="margin-top:10px;">Export (.png)</button>
     </div>
@@ -350,7 +351,7 @@
         <button class="btn-danger" onclick="clearAll()">Wipe All Data</button>
     </div>
     <div class="app-version-box">
-        <div class="app-version">App version: 1.30.26</div>
+        <div class="app-version">App version: 1.33.28</div>
         <div class="app-version-links">
             <a href="rec/changelog.txt" target="_blank" rel="noopener">View Changelog</a>
             <a href="terms_of_service.html" target="_blank" rel="noopener">Terms of Service</a>
@@ -495,6 +496,19 @@
         removePinBtn.style.display = (data.pin && data.pin.length === 4) ? '' : 'none';
     }
 
+    function updateLastExportedDate() {
+        const display = document.getElementById('lastExportedDate');
+        if (!display) return;
+
+        const timestamp = Number(localStorage.getItem('pm_last_export'));
+        if (!timestamp || Number.isNaN(timestamp)) {
+            display.textContent = 'Last exported: Never';
+            return;
+        }
+
+        display.textContent = 'Last exported: ' + new Date(timestamp).toLocaleString();
+    }
+
     window.addEventListener('DOMContentLoaded', function () {
         setupThemeOptions();
 
@@ -504,6 +518,7 @@
         updateUsernameUI();
         updatePinUI();
         updateRecoveryPinUI();
+        updateLastExportedDate();
 
         document.getElementById('usernameSaveBtn').addEventListener('click', function () {
             const inp = document.getElementById('usernameInput');
@@ -602,6 +617,7 @@
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
         localStorage.setItem('pm_last_export', Date.now().toString());
+        updateLastExportedDate();
     }
 
     function exportDisguiseData() {
@@ -625,6 +641,7 @@
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
             localStorage.setItem('pm_last_export', Date.now().toString());
+            updateLastExportedDate();
         });
     }
 
@@ -770,10 +787,12 @@
             localStorage.removeItem('pm_data');
             localStorage.removeItem('themeName');
             localStorage.removeItem('hasUpdatedScreen');
+            localStorage.removeItem('pm_last_export');
             alert("All data wiped (and theme reset).");
             updateUsernameUI();
             updatePinUI();
             updateStorageBar();
+            updateLastExportedDate();
         }
     }
 
@@ -802,6 +821,9 @@
             updateStorageBar();
             updateUsernameUI();
             updatePinUI();
+        }
+        if (e.key === 'pm_last_export') {
+            updateLastExportedDate();
         }
     });
 
