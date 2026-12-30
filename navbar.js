@@ -17,89 +17,232 @@
 :host {
     all: initial;
 }
-.ppnav__bottom-navbar-wrapper {
-    all: unset;
-    position: fixed;
-    left: 0;
-    bottom: 0;
-    width: 100vw;
-    z-index: 2147483646;
-    display: flex;
-    justify-content: center;
-    pointer-events: none;
-}
-.ppnav__bottom-navbar {
-    pointer-events: auto;
-    display: flex;
-    align-items: center;
-    gap: 34px;
-    background: rgba(41,41,41,0.62);
-    border-radius: 32px;
-    box-shadow: 0px 4px 18px 3px rgba(0,0,0,0.25);
-    padding: 12px 32px;
-    margin-bottom: 24px;
-    min-width: 240px;
-    max-width: 96vw;
+.ppnav-shell {
     font-family: 'Inter', system-ui, sans-serif;
-    font-size: 16px;
-    transition: background 0.2s;
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
-    border: 1.5px solid rgba(60, 150, 252, 0);
+    color: #f3f3f3;
 }
-.ppnav__icon-link {
+.ppnav-menu-toggle {
+    position: fixed;
+    left: 20px;
+    bottom: 22px;
+    z-index: 2147483647;
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,0.16);
+    border-left: 3px solid #1677d2;
+    border-radius: 4px;
+    background: rgba(25,27,29,0.97);
+    color: #f4f4f4;
+    box-shadow: 0 8px 26px rgba(0,0,0,0.42);
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.ppnav-menu-toggle:hover,
+.ppnav-menu-toggle:focus-visible {
+    background: #292d2f;
+    border-color: rgba(49,151,255,0.7);
+    border-left-color: #168bff;
+    transform: translateX(2px);
+}
+.ppnav-menu-toggle:focus-visible,
+.ppnav-close:focus-visible,
+.ppnav-link:focus-visible {
+    outline: 2px solid #69b4ff;
+    outline-offset: 3px;
+}
+.ppnav-menu-glyph {
     display: flex;
     flex-direction: column;
+    gap: 5px;
+    width: 22px;
+}
+.ppnav-menu-glyph span {
+    height: 2px;
+    width: 100%;
+    background: currentColor;
+    transition: width 0.2s ease, background 0.2s ease;
+}
+.ppnav-menu-glyph span:last-child {
+    width: 68%;
+}
+.ppnav-menu-toggle:hover .ppnav-menu-glyph span:last-child {
+    width: 100%;
+    background: #168bff;
+}
+.ppnav-shell.is-open .ppnav-menu-toggle {
+    opacity: 0;
+    pointer-events: none;
+}
+.ppnav-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483645;
+    background: rgba(0,0,0,0.68);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+.ppnav-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 2147483646;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 88vw;
+    max-width: 340px;
+    height: 100vh;
+    height: 100dvh;
+    padding: 28px 20px 20px;
+    overflow-y: auto;
+    border-right: 3px solid #1677d2;
+    background:
+        linear-gradient(135deg, rgba(33,36,38,0.99), rgba(17,19,20,0.99) 58%, rgba(12,14,15,0.99));
+    box-shadow: 18px 0 48px rgba(0,0,0,0.5);
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition: transform 0.34s cubic-bezier(0.2,0.75,0.25,1), visibility 0s linear 0.34s;
+}
+.ppnav-shell.is-open .ppnav-sidebar {
+    transform: translateX(0);
+    visibility: visible;
+    transition-delay: 0s;
+}
+.ppnav-shell.is-open .ppnav-backdrop {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+.ppnav-sidebar-header {
+    display: flex;
     align-items: center;
-    appearance: none;
-    border: none;
-    background: none;
-    cursor: pointer;
-    padding: 0;
-    text-decoration: none;
-    outline: none;
-    gap: 1.5px;
-    min-width: 58px;
+    justify-content: space-between;
+    padding: 0 0 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
 }
-.ppnav__icon-link[aria-current="page"], 
-.ppnav__icon-link.active {
-    color: #bb86fc;
+.ppnav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
 }
-.ppnav__icon-link:focus-visible {
-    outline: 2px solid #bb86fc;
-    outline-offset: 2px;
-}
-.ppnav__icon-link__icon {
+.ppnav-brand-icon {
     display: block;
-    font-size: 1.7em;
-    height: 30px;
-    width: 30px;
-    color: #aaa;
-    transition: color 0.18s;
+    width: 38px;
+    height: 38px;
+    border-radius: 3px;
+    object-fit: contain;
+    padding: 5px;
+    box-sizing: border-box;
 }
-.ppnav__icon-link__label {
-    margin-top: 1px;
-    font-size: 0.95em;
-    color: #cfcfcf;
-    font-weight: 600;
+.ppnav-brand-name {
+    display: block;
+    max-width: calc(100vw - 180px);
+    min-width: 0;
+    overflow: hidden;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
-.ppnav__icon-link:hover .ppnav__icon-link__icon,
-.ppnav__icon-link:focus .ppnav__icon-link__icon {
-    color: #bb86fc;
+.ppnav-close {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 3px;
+    background: rgba(255,255,255,0.04);
+    color: #d7d9d9;
+    font: inherit;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
-.ppnav__icon-link:hover .ppnav__icon-link__label,
-.ppnav__icon-link:focus .ppnav__icon-link__label {
-    color: #bb86fc;
+.ppnav-close:hover {
+    background: rgba(22,139,255,0.12);
+    border-color: rgba(22,139,255,0.55);
+    color: #69b4ff;
 }
-@media (max-width: 500px) {
-    .ppnav__bottom-navbar {
-        gap: 9vw;
-        padding: 8px 6vw;
-    }
-    .ppnav__icon-link__icon {
-        font-size: 1.4em;
-        width: 26px;
-        height: 26px;
+.ppnav-section-label {
+    margin: 24px 0 12px 10px;
+    color: #969a9b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+}
+.ppnav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.ppnav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 58px;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: transparent;
+    color: #d4d6d7;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.ppnav-link:hover,
+.ppnav-link:focus-visible {
+    border-color: rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    transform: translateX(4px);
+}
+.ppnav-link[aria-current="page"] {
+    border-color: rgba(22,139,255,0.22);
+    background: linear-gradient(90deg, rgba(0,102,204,0.34), rgba(0,102,204,0.08));
+    color: #fff;
+    box-shadow: inset 3px 0 #168bff;
+}
+.ppnav-link .ppnav__icon-link__icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    color: #a9adae;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+.ppnav-link:hover .ppnav__icon-link__icon,
+.ppnav-link:focus-visible .ppnav__icon-link__icon,
+.ppnav-link[aria-current="page"] .ppnav__icon-link__icon {
+    color: #69b4ff;
+    transform: scale(1.08);
+}
+.ppnav-sidebar-footer {
+    margin-top: auto;
+    padding: 18px 10px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: #858a8b;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+}
+@media (prefers-reduced-motion: reduce) {
+    .ppnav-menu-toggle,
+    .ppnav-menu-glyph span,
+    .ppnav-backdrop,
+    .ppnav-sidebar,
+    .ppnav-link,
+    .ppnav-link .ppnav__icon-link__icon {
+        transition: none;
     }
 }
 `;
@@ -116,25 +259,33 @@
         };
 
         const html = `
-<div class="ppnav__bottom-navbar-wrapper">
-    <nav class="ppnav__bottom-navbar" aria-label="PassPro bottom navigation">
-        <a href="index.html" class="ppnav__icon-link" aria-label="Add New" tabindex="0">
-            ${icons["Add New"]}
-            <span class="ppnav__icon-link__label">Add</span>
-        </a>
-        <a href="passwords.html" class="ppnav__icon-link" aria-label="Passwords" tabindex="0">
-            ${icons["Passwords"]}
-            <span class="ppnav__icon-link__label">Passwords</span>
-        </a>
-        <a href="settings.html" class="ppnav__icon-link" aria-label="Settings" tabindex="0">
-            ${icons["Settings"]}
-            <span class="ppnav__icon-link__label">Settings</span>
-        </a>
-        <a href="https://stadiastudios.github.io/stadia/" class="ppnav__icon-link" aria-label="website" tabindex="0">
-            ${icons["website"]}
-            <span class="ppnav__icon-link__label">Stadia</span>
-        </a>
-    </nav>
+<div class="ppnav-shell">
+    <button class="ppnav-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="passpro-sidebar" aria-expanded="false">
+        <span class="ppnav-menu-glyph" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <div class="ppnav-backdrop"></div>
+    <aside class="ppnav-sidebar" id="passpro-sidebar" role="dialog" aria-label="PassPro navigation" aria-modal="false" aria-hidden="true">
+        <div class="ppnav-sidebar-header">
+            <div class="ppnav-brand">
+                <img class="ppnav-brand-icon" src="assets/favicon.png" alt="">
+                <span class="ppnav-brand-name">PASS PRO</span>
+            </div>
+            <button class="ppnav-close" type="button" aria-label="Close navigation menu" tabindex="-1">&times;</button>
+        </div>
+        <div class="ppnav-section-label">GUIDE</div>
+        <nav class="ppnav-links" aria-label="PassPro navigation">
+            <a href="index.html" class="ppnav-link" tabindex="-1">${icons["Add New"]}<span>Add New</span></a>
+            <a href="passwords.html" class="ppnav-link" tabindex="-1">${icons["Passwords"]}<span>Passwords</span></a>
+            <a href="settings.html" class="ppnav-link" tabindex="-1">${icons["Settings"]}<span>Settings</span></a>
+            <a href="https://stadiastudios.github.io/stadia/" class="ppnav-link" tabindex="-1">${icons["website"]}<span>StadiaStudios</span></a>
+        </nav>
+        <div class="ppnav-section-label">TOOLS</div>
+        <nav class="ppnav-links" aria-label="PassPro navigation">
+            <a href="pages/password-generator.html" class="ppnav-link" tabindex="-1"><span>Password Generator</span></a>
+            <a href="pages/help.html" class="ppnav-link" tabindex="-1"><span>Support Page</span></a>
+        </nav>
+        <div class="ppnav-sidebar-footer">PASSPRO</div>
+    </aside>
 </div>
 `;
 
@@ -143,7 +294,25 @@
         wrapper.innerHTML = html.trim();
         wrapper.childNodes.forEach(n => shadow.appendChild(n));
 
-        const navLinks = shadow.querySelectorAll('.ppnav__icon-link');
+        const shell = shadow.querySelector('.ppnav-shell');
+        const menuToggle = shadow.querySelector('.ppnav-menu-toggle');
+        const closeButton = shadow.querySelector('.ppnav-close');
+        const sidebar = shadow.querySelector('.ppnav-sidebar');
+        const backdrop = shadow.querySelector('.ppnav-backdrop');
+        const brandName = shadow.querySelector('.ppnav-brand-name');
+        const navLinks = shadow.querySelectorAll('.ppnav-link');
+        function updateBrandName() {
+            try {
+                const raw = localStorage.getItem('pm_data');
+                const data = raw ? JSON.parse(raw) : null;
+                const username = data && typeof data.username === 'string' ? data.username.trim() : '';
+                brandName.textContent = username || 'PASS PRO';
+            } catch {
+                brandName.textContent = 'PASS PRO';
+            }
+        }
+        updateBrandName();
+
         const current = window.location.pathname.replace(/^\//, '');
         navLinks.forEach(link => {
             const href = link.getAttribute('href') || '';
@@ -152,7 +321,54 @@
                 (current && href && current.toLowerCase().includes(href.replace('.html', '').toLowerCase()))
             ) {
                 link.setAttribute('aria-current', 'page');
-                link.classList.add("active");
+            }
+        });
+
+        let previousBodyOverflow = '';
+        function setSidebarOpen(open, restoreFocus) {
+            if (shell.classList.contains('is-open') === open) return;
+            if (open) updateBrandName();
+            shell.classList.toggle('is-open', open);
+            menuToggle.setAttribute('aria-expanded', String(open));
+            sidebar.setAttribute('aria-hidden', String(!open));
+            sidebar.setAttribute('aria-modal', String(open));
+            closeButton.tabIndex = open ? 0 : -1;
+            navLinks.forEach(link => {
+                link.tabIndex = open ? 0 : -1;
+            });
+            if (open) {
+                previousBodyOverflow = document.body.style.overflow;
+                document.body.style.overflow = 'hidden';
+                const activeLink = sidebar.querySelector('[aria-current="page"]');
+                (activeLink || closeButton).focus();
+            } else {
+                document.body.style.overflow = previousBodyOverflow;
+                if (restoreFocus) menuToggle.focus();
+            }
+        }
+
+        menuToggle.addEventListener('click', () => setSidebarOpen(true, false));
+        closeButton.addEventListener('click', () => setSidebarOpen(false, true));
+        backdrop.addEventListener('click', () => setSidebarOpen(false, true));
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => setSidebarOpen(false, false));
+        });
+        sidebar.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                setSidebarOpen(false, true);
+                return;
+            }
+            if (event.key !== 'Tab') return;
+            const focusable = [closeButton, ...navLinks];
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && shadow.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && shadow.activeElement === last) {
+                event.preventDefault();
+                first.focus();
             }
         });
     }
